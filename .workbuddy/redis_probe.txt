@@ -1,0 +1,15 @@
+﻿CMD=E:\redis\redis-server.exe
+WHERE=E:\redis\redis-server.exe
+SERVICES=Redis|Running|Redis
+PORT6379=OPEN
+DIR=E:\Redis
+E:\Redis\redis-server.exe
+E:\Redis\redis-server.pdb
+E:\Redis\Redis-x64-3.0.504\redis-server.exe
+E:\Redis\Redis-x64-3.0.504\redis-server.pdb
+DIR=E:\redis
+E:\redis\redis-server.exe
+E:\redis\redis-server.pdb
+E:\redis\Redis-x64-3.0.504\redis-server.exe
+E:\redis\Redis-x64-3.0.504\redis-server.pdb
+DIR=C:\Users\10300\AppData\Local\Microsoft\WindowsApps
