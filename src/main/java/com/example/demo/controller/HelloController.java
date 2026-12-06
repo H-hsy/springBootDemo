@@ -1,7 +1,6 @@
 package com.example.demo.controller;
 
-import com.example.demo.entity.User;
-import com.example.demo.mapper.UserMapper;
+import com.example.demo.interceptor.JwtInterceptor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,29 +9,30 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
 import java.time.Duration;
-import java.util.List;
+
 
 @RestController
 public class HelloController {
 
-    private final UserMapper userMapper;
     private final StringRedisTemplate stringRedisTemplate;
 
-    public HelloController(UserMapper userMapper, StringRedisTemplate stringRedisTemplate) {
-        this.userMapper = userMapper;
+    public HelloController(StringRedisTemplate stringRedisTemplate) {
         this.stringRedisTemplate = stringRedisTemplate;
     }
 
     @GetMapping("/hello")
     public String hello() {
-
         return "Hello, Spring Boot";
     }
 
-    @GetMapping("/users")
-    public List<User> getUsers() {
-        return userMapper.findAll();
+    /**
+     * 演示从拦截器的 request attribute 中取出当前登录用户。
+     */
+    @GetMapping("/me")
+    public String me(HttpServletRequest request) {
+        return "当前登录用户：" + request.getAttribute(JwtInterceptor.CURRENT_USER);
     }
 
     /**

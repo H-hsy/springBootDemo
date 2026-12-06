@@ -8,4 +8,26 @@
         FROM `user`
     </select>
 
+    <select id="findById" resultType="com.example.demo.entity.User">
+        SELECT id, username, email, create_time
+        FROM `user`
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.demo.entity.User"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `user` (username, email)
+        VALUES (#{username}, #{email})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.demo.entity.User">
+        UPDATE `user`
+        SET username = #{username}, email = #{email}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM `user` WHERE id = #{id}
+    </delete>
+
 </mapper>

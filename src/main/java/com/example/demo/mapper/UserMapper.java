@@ -12,4 +12,13 @@ public interface UserMapper {
 
     List<User> findAll();
 
+    User findById(Long id);
+
+    /** 插入用户，自增主键回填到 user.id */
+    int insert(User user);
+
+    int updateById(User user);
+
+    int deleteById(Long id);
+
 }
